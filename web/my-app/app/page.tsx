@@ -1,194 +1,279 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpenCheck,
-  Bot,
   CalendarDays,
   FileText,
   GraduationCap,
+  Sparkles,
 } from "lucide-react";
 
-const workflow = [
+const features = [
   {
     number: "01",
-    icon: GraduationCap,
-    title: "Find universities",
-    description: "Search, compare, and keep your shortlist together.",
-    comingSoon: false,
+    title: "Find Your Universities",
+    description: "Search and compare top universities worldwide. Save your favorites and keep your shortlist organized.",
   },
   {
     number: "02",
-    icon: BookOpenCheck,
-    title: "Track applications",
-    description: "See each status, checklist, and important deadline.",
-    comingSoon: false,
+    title: "Track Applications",
+    description: "Stay on top of deadlines, requirements, and application statuses all in one place.",
   },
   {
     number: "03",
+    title: "Write Better Essays",
+    description: "Draft, revise, and perfect your personal statements with organized essay management.",
+  },
+];
+
+const tools = [
+  {
+    icon: GraduationCap,
+    title: "University Directory",
+    description: "Browse 1000+ universities",
+    href: "/universities",
+  },
+  {
+    icon: BookOpenCheck,
+    title: "Application Tracker",
+    description: "Manage all your applications",
+    href: "/applications",
+  },
+  {
     icon: FileText,
-    title: "Keep drafts close",
-    description: "Save essay drafts alongside the applications they support.",
-    comingSoon: false,
+    title: "Essay Workspace",
+    description: "Draft and organize essays",
+    href: "/essays",
   },
   {
-    number: "04",
     icon: CalendarDays,
-    title: "Find Scholarships",
-    description: "Grab opportunities to help fund your education.",
-    comingSoon: false,
-  },
-  {
-    number: "05",
-    icon: Bot,
-    title: "AI guidance",
-    description: "Planned tools for essays and application questions.",
-    comingSoon: true,
+    title: "Deadline Calendar",
+    description: "Never miss important dates",
+    href: "/applications",
   },
 ];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#e9e9e9] text-[#122023]">
-      <header className="border-b border-[#122023]/20">
-        <div className="mx-auto flex h-[72px] max-w-[1320px] items-center justify-between px-5 sm:px-8">
-          <Link href="/" className="flex items-center gap-2.5 font-semibold">
-            <span className="grid size-9 place-items-center bg-[#122023] text-[#e1fcad]">
-              <GraduationCap size={19} />
+    <main className="min-h-screen bg-[#f5f5f5] text-[#1a1a1a]">
+      {/* Navigation */}
+      <header className="sticky top-0 z-50 border-b border-[#1a1a1a]/10 bg-[#f5f5f5]/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-6 sm:px-8">
+          <Link href="/" className="flex items-center gap-2">
+            <span className="grid size-8 place-items-center rounded-full bg-[#1a1a1a] text-white">
+              <GraduationCap size={18} />
             </span>
-            <span className="text-[16px] tracking-tight">AdmitUS</span>
+            <span className="text-lg font-semibold tracking-tight">AdmitUS</span>
           </Link>
-          <nav aria-label="Account" className="flex items-center gap-2">
+          
+          <nav className="hidden items-center gap-8 md:flex">
+            <Link href="/universities" className="text-sm font-medium text-[#1a1a1a]/70 transition hover:text-[#1a1a1a]">
+              Universities
+            </Link>
+            <Link href="/applications" className="text-sm font-medium text-[#1a1a1a]/70 transition hover:text-[#1a1a1a]">
+              Applications
+            </Link>
+            <Link href="/essays" className="text-sm font-medium text-[#1a1a1a]/70 transition hover:text-[#1a1a1a]">
+              Essays
+            </Link>
+            <Link href="/scholarships" className="text-sm font-medium text-[#1a1a1a]/70 transition hover:text-[#1a1a1a]">
+              Scholarships
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-3">
             <Link
               href="/login"
-              className="px-3 py-2 text-sm font-medium text-[#1e1e1f] transition hover:text-[#122023]"
+              className="hidden text-sm font-medium text-[#1a1a1a]/70 transition hover:text-[#1a1a1a] sm:block"
             >
               Log in
             </Link>
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 bg-[#122023] px-4 py-2.5 text-sm font-medium text-[#e9e9e9] transition hover:bg-[#1e1e1f]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#333]"
             >
-              Get started <ArrowRight size={15} />
+              Get started <ArrowUpRight size={16} />
             </Link>
-          </nav>
+          </div>
         </div>
       </header>
 
-      <section className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:py-28">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#122023]">
-            Your college application workspace
-          </p>
-          <h1 className="mt-5 max-w-3xl text-[42px] font-semibold leading-[1.04] tracking-[-0.055em] text-[#122023] sm:text-6xl lg:text-[72px]">
-            College applications,
-            <span className="mt-1 block w-fit bg-[#e1fcad] px-2 pb-1">
-              with a plan.
-            </span>
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-7 text-[#1e1e1f]/75 sm:text-lg sm:leading-8">
-            Keep your university search, application steps, deadlines, and essay
-            drafts in one useful place.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Link
-              href="/signup"
-              className="inline-flex items-center gap-2 bg-[#122023] px-5 py-3 text-sm font-medium text-[#e9e9e9] transition hover:bg-[#1e1e1f]"
-            >
-              Create your workspace <ArrowRight size={16} />
-            </Link>
-            <Link
-              href="/login"
-              className="text-sm font-medium text-[#1e1e1f] underline decoration-[#122023]/40 underline-offset-4 transition hover:text-[#122023]"
-            >
-              I already have an account
-            </Link>
-          </div>
-          <div className="mt-8 flex items-center gap-2 text-xs text-[#1e1e1f]/70">
-            <span className="size-2 rounded-full bg-[#122023]" />
-            Built for students, one step at a time
-          </div>
-        </div>
-
-        <div className="border border-[#122023]/25 bg-[#e9e9e9] p-5 sm:p-7">
-          <div className="flex items-start justify-between gap-4 border-b border-[#122023]/20 pb-5">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#122023]">
-                Inside your workspace
-              </p>
-              <h2 className="mt-2 text-xl font-semibold tracking-tight text-[#122023]">
-                A clear place to start.
-              </h2>
-            </div>
-            <CalendarDays size={20} className="mt-1 text-[#122023]" />
-          </div>
-
-          <div className="divide-y divide-[#122023]/20">
-            {workflow.map(({ number, icon: Icon, title, description, comingSoon }) => (
-              <div
-                key={number}
-                className="flex items-start gap-3 py-4 sm:gap-4"
+      {/* Hero Section */}
+      <section className="mx-auto max-w-[1400px] px-6 py-20 sm:px-8 sm:py-28 lg:py-32">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <div>
+            <h1 className="text-5xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-6xl lg:text-7xl">
+              Your Journey.
+              <span className="block text-[#1a1a1a]/40">Our Guidance.</span>
+            </h1>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-[#1a1a1a]/60">
+              Navigate college admissions with clarity. Organize applications, discover universities, and craft compelling essays.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/signup"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#333]"
               >
-                <span className="w-7 shrink-0 pt-0.5 font-mono text-[11px] text-[#1e1e1f]/60">
-                  {number}
+                Start your journey <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/universities"
+                className="inline-flex items-center gap-2 rounded-full border border-[#1a1a1a]/20 px-6 py-3 text-sm font-medium transition hover:border-[#1a1a1a]/40"
+              >
+                Explore universities
+              </Link>
+            </div>
+          </div>
+          
+          <div className="relative">
+            <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-gradient-to-br from-[#e8e8e8] to-[#d4d4d4]">
+              <div className="flex h-full items-center justify-center">
+                <GraduationCap size={120} className="text-[#1a1a1a]/20" strokeWidth={1} />
+              </div>
+            </div>
+            <div className="absolute -bottom-6 -left-6 rounded-2xl border border-[#1a1a1a]/10 bg-white p-4 shadow-xl">
+              <div className="flex items-center gap-3">
+                <span className="grid size-10 place-items-center rounded-full bg-green-100 text-green-600">
+                  <Sparkles size={20} />
                 </span>
-                <Icon size={17} className="mt-0.5 shrink-0 text-[#122023]" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-semibold text-[#122023]">
-                      {title}
-                    </h3>
-                    {comingSoon && (
-                      <span className="bg-[#e1fcad] px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#122023]">
-                        Coming soon
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-xs leading-5 text-[#1e1e1f]/75">
-                    {description}
-                  </p>
+                <div>
+                  <p className="text-sm font-semibold">Application Ready</p>
+                  <p className="text-xs text-[#1a1a1a]/60">Stanford University</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="mx-auto max-w-[1400px] px-6 pb-20 sm:px-8">
+        <div className="space-y-24">
+          {features.map((feature, index) => (
+            <div
+              key={feature.number}
+              className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-16 ${
+                index % 2 === 1 ? "lg:[direction:rtl]" : ""
+              }`}
+            >
+              <div className="lg:[direction:ltr]">
+                <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-gradient-to-br from-[#e8e8e8] to-[#d4d4d4]">
+                  <div className="flex h-full items-center justify-center">
+                    <span className="text-8xl font-semibold text-[#1a1a1a]/10">{feature.number}</span>
+                  </div>
+                </div>
+              </div>
+              <div className="lg:[direction:ltr]">
+                <span className="text-sm font-medium text-[#1a1a1a]/40">{feature.number}</span>
+                <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+                  {feature.title}
+                </h2>
+                <p className="mt-4 max-w-md text-lg leading-relaxed text-[#1a1a1a]/60">
+                  {feature.description}
+                </p>
+                <Link
+                  href="/signup"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 transition hover:text-[#1a1a1a]/70"
+                >
+                  Learn more <ArrowUpRight size={16} />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Tools Grid */}
+      <section className="border-t border-[#1a1a1a]/10 bg-white">
+        <div className="mx-auto max-w-[1400px] px-6 py-20 sm:px-8">
+          <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Everything you need.
+              </h2>
+              <p className="mt-2 text-lg text-[#1a1a1a]/60">
+                Powerful tools to support your application journey.
+              </p>
+            </div>
+            <Link
+              href="/signup"
+              className="inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4"
+            >
+              View all features <ArrowUpRight size={16} />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {tools.map((tool) => (
+              <Link
+                key={tool.title}
+                href={tool.href}
+                className="group rounded-2xl border border-[#1a1a1a]/10 p-6 transition hover:border-[#1a1a1a]/30 hover:shadow-lg"
+              >
+                <span className="grid size-12 place-items-center rounded-xl bg-[#f5f5f5] text-[#1a1a1a] transition group-hover:bg-[#1a1a1a] group-hover:text-white">
+                  <tool.icon size={24} strokeWidth={1.5} />
+                </span>
+                <h3 className="mt-4 text-lg font-semibold">{tool.title}</h3>
+                <p className="mt-1 text-sm text-[#1a1a1a]/60">{tool.description}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#1a1a1a]/40 transition group-hover:text-[#1a1a1a]">
+                  Open <ArrowUpRight size={14} />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t border-[#122023]/20 bg-[#e9e9e9]">
-        <div className="mx-auto grid max-w-[1320px] gap-8 px-5 py-12 sm:px-8 md:grid-cols-[0.8fr_2.2fr] md:py-16">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#122023]">
-              Less scattered
-            </p>
-            <h2 className="mt-3 max-w-xs text-2xl font-semibold leading-tight tracking-tight text-[#122023]">
-              Keep the moving parts together.
-            </h2>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-3 sm:gap-8">
-            <div className="border-t border-[#122023]/20 pt-3">
-              <p className="text-sm font-semibold text-[#122023]">Research</p>
-              <p className="mt-1.5 text-sm leading-6 text-[#1e1e1f]/75">
-                Explore universities and save options worth a closer look.
-              </p>
-            </div>
-            <div className="border-t border-[#122023]/20 pt-3">
-              <p className="text-sm font-semibold text-[#122023]">Prepare</p>
-              <p className="mt-1.5 text-sm leading-6 text-[#1e1e1f]/75">
-                Track application tasks, essays, and important dates.
-              </p>
-            </div>
-            <div className="border-t border-[#122023]/20 pt-3">
-              <p className="text-sm font-semibold text-[#122023]">Move forward</p>
-              <p className="mt-1.5 text-sm leading-6 text-[#1e1e1f]/75">
-                See what needs attention without losing sight of the whole plan.
-              </p>
-            </div>
+      {/* CTA Section */}
+      <section className="mx-auto max-w-[1400px] px-6 py-20 sm:px-8">
+        <div className="rounded-3xl bg-[#1a1a1a] px-8 py-16 text-center sm:px-16 sm:py-20">
+          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Start your journey today.
+          </h2>
+          <p className="mx-auto mt-4 max-w-md text-lg text-white/60">
+            Join thousands of students who have organized their path to college success.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/signup"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-[#1a1a1a] transition hover:bg-white/90"
+            >
+              Create free account <ArrowRight size={16} />
+            </Link>
+            <Link
+              href="/login"
+              className="text-sm font-medium text-white/60 underline underline-offset-4 transition hover:text-white"
+            >
+              I have an account
+            </Link>
           </div>
         </div>
       </section>
 
-      <footer className="mx-auto flex max-w-[1320px] flex-col gap-2 px-5 py-6 text-xs text-[#1e1e1f]/70 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <span className="font-semibold text-[#122023]">AdmitUS</span>
-        <span>Make the next step a little clearer.</span>
+      {/* Footer */}
+      <footer className="border-t border-[#1a1a1a]/10">
+        <div className="mx-auto max-w-[1400px] px-6 py-12 sm:px-8">
+          <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
+            <div className="flex items-center gap-2">
+              <span className="grid size-8 place-items-center rounded-full bg-[#1a1a1a] text-white">
+                <GraduationCap size={18} />
+              </span>
+              <span className="text-lg font-semibold">AdmitUS</span>
+            </div>
+            
+            <nav className="flex flex-wrap items-center justify-center gap-6 text-sm text-[#1a1a1a]/60">
+              <Link href="/about" className="transition hover:text-[#1a1a1a]">About</Link>
+              <Link href="/contact" className="transition hover:text-[#1a1a1a]">Contact</Link>
+              <Link href="/privacy" className="transition hover:text-[#1a1a1a]">Privacy</Link>
+              <Link href="/terms" className="transition hover:text-[#1a1a1a]">Terms</Link>
+            </nav>
+
+            <p className="text-sm text-[#1a1a1a]/40">
+              © 2026 AdmitUS. All rights reserved.
+            </p>
+          </div>
+        </div>
       </footer>
     </main>
   );
