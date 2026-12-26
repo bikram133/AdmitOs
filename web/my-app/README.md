@@ -1,0 +1,47 @@
+# AdmitOS
+
+AdmitOS is a college application workspace built with Next.js App Router, TypeScript, Tailwind CSS, and Supabase.
+
+## Local setup
+
+1. Copy `.env.example` to `.env.local`. The supplied Supabase project URL and publishable key are already included.
+2. Install dependencies and start the app:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+3. Apply all SQL files in `supabase/migrations` in filename order. With the CLI, initialize/link the project and run `supabase db push`; alternatively, run each migration in the Supabase SQL Editor in filename order.
+4. In Supabase Authentication URL Configuration, set the local site URL to `http://localhost:3000` and allow `http://localhost:3000/auth/callback`. Add your production callback URL before deployment.
+
+The migrations create the application tables, RLS policies, the `student-documents` private bucket, the auth profile trigger, and private essay drafts. Only authorized users with `app_metadata.role = "admin"` can manage public university and scholarship records. Do not assign admin roles from client-side user metadata.
+
+The application tracker uses `20261225210000_application_checklist_and_essays.sql` for essay/SAT/recommendation checkboxes and to attach saved essay drafts to applications. Apply this migration before opening the Applications page; attached drafts remain in the essay workspace and are not copied over application notes.
+
+To load `../../data/scholarships.json`, add your Supabase service-role key to `.env.local` as `SUPABASE_SERVICE_ROLE_KEY` (never commit it). From `web/my-app`, review the import with `npm run import:scholarships -- --dry-run`, then run `npm run import:scholarships`. The script deduplicates by source identity, keeps source status/date/link as provenance, and does not mark imported records verified or treat aggregator links as official URLs. This is a snapshot; confirm details and deadlines with the source before applying.
+
+Alternatively, after applying the scholarship provenance migration, run `supabase/seeds/scholarships.sql` in the Supabase SQL Editor. The seed uses an idempotent upsert and preserves existing official URLs and verification values.
+
+To load the QS 2027 university and admissions starter data, apply all migrations first, set `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`, then run `npm run import:universities -- --dry-run` followed by `npm run import:universities`. The importer validates the CSV, updates matching universities, and inserts missing records. The supplied deadline data is not universal; its verification status and source notes are shown with each university.
+
+Alternatively, paste `supabase/seeds/universities.sql` into the Supabase SQL Editor. It adds any missing admissions columns and loads the 100 CSV records, updating matches by university name and country.
+
+To load the QS 2026 dataset with acceptance rates and application links, paste `supabase/seeds/universities_qs_2026.sql` into the SQL Editor. It adds the required columns and inserts records that do not already exist by name and country. Acceptance rates are stored exactly as provided, including `N/A` and asterisk qualifiers.
+
+The Chance Me workspace compares universities using the acceptance-rate heuristic. Apply `20261225200000_acceptance_rate_provenance.sql` to add optional acceptance-rate source and verification-date fields. Profile inputs entered in Chance Me are temporary and are not saved to `student_profiles`; SAT policies are selected per university because the current university schema does not record them.
+
+The Supabase clients are separated by runtime:
+
+- `lib/supabase/client.ts` creates the browser client.
+- `lib/supabase/server.ts` creates a request-scoped server client.
+- `proxy.ts` refreshes auth cookies for protected routes.
+
+AI tools are marked as coming soon throughout the site. The preview page does not send prompts or generate answers; AI features will need a provider integration before launch.
+
+## Validation
+
+```bash
+npm run lint
+npm run build
+```

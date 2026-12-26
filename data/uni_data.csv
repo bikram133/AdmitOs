@@ -1,0 +1,101 @@
+qs_rank,university,country,fall_2027_deadline,deadline_type,status,source
+1,Massachusetts Institute of Technology,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://mitadmissions.org/
+2,Imperial College London,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://www.imperial.ac.uk/study/apply/undergraduate/process/deadlines/
+2,Stanford University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admission.stanford.edu/
+4,University of Oxford,UK,2026-10-15,UCAS application,CONFIRMED,https://www.ox.ac.uk/admissions/undergraduate/applying-to-oxford
+5,Harvard University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://college.harvard.edu/admissions
+6,University of Cambridge,UK,2026-10-15,UCAS application,CONFIRMED,https://www.undergraduate.study.cam.ac.uk/
+7,California Institute of Technology,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://www.admissions.caltech.edu/
+8,ETH Zurich,Switzerland,NOT_CONFIRMED,International bachelor's admission,VERIFY,https://ethz.ch/en/studies/bachelor.html
+8,UCL,UK,2027-01-13,UCAS equal consideration,CONFIRMED,https://www.ucl.ac.uk/study/prospective-students/undergraduate/how-apply
+10,National University of Singapore,Singapore,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://nus.edu.sg/oam/
+11,The University of Hong Kong,Hong Kong,2026-11-25,First-round evaluation,CONFIRMED_ROUND,https://www.admissions.hku.hk/
+12,Nanyang Technological University,Singapore,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.ntu.edu.sg/admissions/undergraduate
+13,Peking University,China,2027-02-19,International undergraduate entrance examination application,CONFIRMED,https://www.isd.pku.edu.cn/en/detail.php?id=890
+14,Tsinghua University,China,2027-02-28,Second round eligible programs,PROGRAM_SPECIFIC,https://international.join-tsinghua.edu.cn/
+15,University of Pennsylvania,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admissions.upenn.edu/
+16,Cornell University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admissions.cornell.edu/
+16,Yale University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admissions.yale.edu/
+18,The Chinese University of Hong Kong,Hong Kong,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://admission.cuhk.edu.hk/
+19,UNSW Sydney,Australia,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.unsw.edu.au/study/how-to-apply
+20,Johns Hopkins University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://apply.jhu.edu/
+20,University of California Berkeley,USA,2026-11-30,University of California application period,CONFIRMED_SYSTEM,https://admission.universityofcalifornia.edu/
+22,EPFL,Switzerland,NOT_CONFIRMED,Bachelor admission,VERIFY,https://www.epfl.ch/education/admission/
+22,University of Melbourne,Australia,NOT_CONFIRMED,Semester 2 or 2027 intake,VERIFY,https://study.unimelb.edu.au/how-to-apply
+24,University of Chicago,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://collegeadmissions.uchicago.edu/
+25,Technical University of Munich,Germany,NOT_CONFIRMED,Program-specific international admission,VERIFY,https://www.tum.de/en/studies/application
+26,Fudan University,China,2027-04-15,English-taught undergraduate round 2,CONFIRMED_ROUND,https://iso.fudan.edu.cn/
+27,Princeton University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admission.princeton.edu/
+28,University of Sydney,Australia,NOT_CONFIRMED,Semester 1 2027,VERIFY,https://www.sydney.edu.au/study/applying.html
+29,Australian National University,Australia,NOT_CONFIRMED,Semester 1 2027,VERIFY,https://study.anu.edu.au/apply
+30,McGill University,Canada,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.mcgill.ca/undergraduate-admissions/
+31,Monash University,Australia,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.monash.edu/study/how-to-apply
+32,University of Toronto,Canada,2027-01-15,International undergraduate application,CONFIRMED,https://future.utoronto.ca/
+33,The Hong Kong University of Science and Technology,Hong Kong,2027-06-30,International undergraduate applications,CONFIRMED,https://join.hkust.edu.hk/
+34,Université PSL,France,NOT_CONFIRMED,Program-specific admission,VERIFY,https://psl.eu/en
+35,University of Edinburgh,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://study.ed.ac.uk/undergraduate/applying
+36,Shanghai Jiao Tong University,China,2027-01-05,Chinese-taught programs round 1,CONFIRMED_ROUND,https://en.sjtu.edu.cn/
+37,King's College London,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://www.kcl.ac.uk/study/undergraduate
+38,Seoul National University,South Korea,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://en.snu.ac.kr/
+39,University of Tokyo,Japan,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.u-tokyo.ac.jp/en/
+40,University of Manchester,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://www.manchester.ac.uk/study/undergraduate/
+40,University of Queensland,Australia,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://study.uq.edu.au/
+42,Yonsei University,South Korea,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.yonsei.ac.kr/
+43,Columbia University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://undergrad.admissions.columbia.edu/
+43,Institut Polytechnique de Paris,France,2027-01-08,Round 2 specific program,PROGRAM_SPECIFIC,https://programmes.polytechnique.edu/
+45,Northwestern University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admissions.northwestern.edu/
+45,University of British Columbia,Canada,2027-01-15,Winter Session application,CONFIRMED,https://you.ubc.ca/applying-ubc/dates-deadlines/
+47,Zhejiang University,China,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.zju.edu.cn/english/
+48,Delft University of Technology,Netherlands,NOT_CONFIRMED,Program-specific admission,VERIFY,https://www.tudelft.nl/en/education
+49,University of California Los Angeles,USA,2026-11-30,University of California application period,CONFIRMED_SYSTEM,https://admission.universityofcalifornia.edu/
+50,The Hong Kong Polytechnic University,Hong Kong,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.polyu.edu.hk/
+51,University of Michigan Ann Arbor,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admissions.umich.edu/
+52,City University of Hong Kong,Hong Kong,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.cityu.edu.hk/admo/
+52,Korea University,South Korea,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://oia.korea.ac.kr/
+54,National Taiwan University,Taiwan,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://oia.ntu.edu.tw/
+55,Carnegie Mellon University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://www.cmu.edu/admission/
+56,Universiti Malaya,Malaysia,2027-08-30,October intake provisional date,VERIFY_INTAKE,https://study.um.edu.my/
+57,University of Bristol,UK,2027-01-13,UCAS equal consideration,CONFIRMED,https://www.bristol.ac.uk/study/undergraduate/apply/international/
+58,New York University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://www.nyu.edu/admissions/undergraduate-admissions.html
+59,KU Leuven,Belgium,NOT_CONFIRMED,International bachelor's admission,VERIFY,https://www.kuleuven.be/english/
+60,University of Amsterdam,Netherlands,NOT_CONFIRMED,Program-specific admission,VERIFY,https://www.uva.nl/en
+61,Ludwig Maximilian University of Munich,Germany,NOT_CONFIRMED,Program-specific admission,VERIFY,https://www.lmu.de/en/
+62,London School of Economics,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://www.lse.ac.uk/study-at-lse/Undergraduate
+63,KFUPM,Saudi Arabia,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.kfupm.edu.sa/
+64,Kyoto University,Japan,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.kyoto-u.ac.jp/en
+65,KAIST,South Korea,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.kaist.ac.kr/en/
+66,Brown University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admission.brown.edu/
+67,University of Auckland,New Zealand,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.auckland.ac.nz/
+68,University of Warwick,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://warwick.ac.uk/study/undergraduate/
+68,University of Birmingham,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://www.birmingham.ac.uk/study/undergraduate
+70,Duke University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admissions.duke.edu/
+71,Lund University,Sweden,2027-01-15,International first admission round,CONFIRMED,https://www.universityadmissions.se/
+72,University of Texas at Austin,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admissions.utexas.edu/
+73,Sorbonne University,France,NOT_CONFIRMED,Program-specific admission,VERIFY,https://www.sorbonne-universite.fr/en
+74,University of Illinois Urbana-Champaign,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://www.admissions.illinois.edu/
+75,Trinity College Dublin,Ireland,2027-05-31,Non-EU direct applications most courses,CONFIRMED_GENERAL,https://www.tcd.ie/study/
+76,Université Paris-Saclay,France,2026-12-15,DAP first-year licence route,CONFIRMED_ROUTE,https://www.campusfrance.org/
+77,University of Western Australia,Australia,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.uwa.edu.au/
+77,University of Leeds,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://www.leeds.ac.uk/
+79,Adelaide University,Australia,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://adelaideuni.edu.au/
+80,University of Glasgow,UK,2027-01-13,UCAS equal consideration,CONFIRMED,https://www.gla.ac.uk/
+81,University of California San Diego,USA,2026-11-30,University of California application period,CONFIRMED,https://admissions.ucsd.edu/
+82,KTH Royal Institute of Technology,Sweden,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.kth.se/en
+82,University of Sheffield,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://www.sheffield.ac.uk/
+84,University of Buenos Aires,Argentina,2026-11-26,CBC first semester registration,CONFIRMED_ROUTE,https://www.uba.ar/
+85,Durham University,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://www.durham.ac.uk/
+86,Heidelberg University,Germany,NOT_CONFIRMED,Program-specific international admission,VERIFY,https://www.uni-heidelberg.de/en
+87,Politecnico di Milano,Italy,NOT_CONFIRMED,Program-specific admission,VERIFY,https://www.polimi.it/en
+87,University of Technology Sydney,Australia,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.uts.edu.au/
+87,Uppsala University,Sweden,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.uu.se/en
+90,Nanjing University,China,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.nju.edu.cn/en/
+90,University of Copenhagen,Denmark,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.ku.dk/english/
+92,Pennsylvania State University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://www.psu.edu/
+92,University of Washington,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://admit.washington.edu/
+94,Boston University,USA,NOT_CONFIRMED,Regular Decision,VERIFY,https://www.bu.edu/admissions/
+95,The University of Osaka,Japan,2027-01-05,Human Sciences English-taught program,PROGRAM_SPECIFIC,https://www.osaka-u.ac.jp/en
+96,University of Alberta,Canada,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.ualberta.ca/
+97,Institute of Science Tokyo,Japan,NOT_CONFIRMED,International undergraduate admission,VERIFY,https://www.isct.ac.jp/en
+97,University of Nottingham,UK,2027-01-13,UCAS equal consideration,CONFIRMED_GENERAL,https://www.nottingham.ac.uk/
+98,Freie Universität Berlin,Germany,NOT_CONFIRMED,Program-specific international admission,VERIFY,https://www.fu-berlin.de/en/
+98,University of Zurich,Switzerland,NOT_CONFIRMED,International bachelor's admission,VERIFY,https://www.uzh.ch/en.html
