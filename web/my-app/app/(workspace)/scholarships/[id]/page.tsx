@@ -47,13 +47,14 @@ export default async function ScholarshipDetailsPage({
           />
         }
       />
-      {scholarship.source_name && (
+      {(scholarship.source_name || !scholarship.eligibility_verified) && (
         <p
           role="note"
           className="mb-5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900"
         >
-          This is an imported source snapshot, not a live-verified opportunity. Confirm the
-          details and deadline with the source before applying.
+          {scholarship.source_name
+            ? "This is an imported source snapshot, not a live-verified opportunity. Confirm the details and deadline with the source before applying."
+            : "Structured eligibility criteria have not been verified. Confirm the requirements and deadline with the source before applying."}
         </p>
       )}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -64,8 +65,10 @@ export default async function ScholarshipDetailsPage({
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <Award size={18} className="text-[#987642]" />
-          <p className="mt-4 text-xs text-slate-500">Award listed</p>
-          <p className="mt-1 font-semibold text-slate-900">{scholarship.award || "Not listed"}</p>
+          <p className="mt-4 text-xs text-slate-500">Provider</p>
+          <p className="mt-1 font-semibold text-slate-900">
+            {scholarship.provider || "Not available"}
+          </p>
         </div>
         <div className="rounded-xl border border-slate-200 bg-white p-4">
           <CalendarDays size={18} className="text-[#122023]" />
@@ -87,7 +90,115 @@ export default async function ScholarshipDetailsPage({
         </div>
       </div>
       <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
-        <h2 className="text-base font-semibold text-slate-900">Eligibility</h2>
+        <h2 className="text-base font-semibold text-slate-900">Funding and application</h2>
+        <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <dt className="text-xs text-slate-500">Award listed</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.award || "Not available"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Tuition coverage</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.tuition_coverage || "Not available"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Accommodation coverage</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.accommodation_coverage || "Not available"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Monthly stipend</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.monthly_stipend === null
+                ? "Not available"
+                : scholarship.monthly_stipend.toLocaleString()}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Travel allowance</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.travel_allowance === null
+                ? "Not available"
+                : scholarship.travel_allowance.toLocaleString()}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Eligibility verification</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.eligibility_verified
+                ? "Structured criteria verified"
+                : "Not verified"}
+            </dd>
+          </div>
+        </dl>
+        {getSafeExternalUrl(scholarship.application_url) && (
+          <a
+            href={getSafeExternalUrl(scholarship.application_url) ?? undefined}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#122023] px-3.5 py-2.5 text-sm font-medium text-white hover:bg-[#1e1e1f]"
+          >
+            Application page <ArrowUpRight size={15} />
+          </a>
+        )}
+      </section>
+      <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+        <h2 className="text-base font-semibold text-slate-900">Structured eligibility criteria</h2>
+        <p className="mt-2 text-xs leading-5 text-slate-500">
+          Criteria marked “Not available” have not been entered as structured data. The source
+          snapshot below is informational only and is not used by the profile-fit checker.
+        </p>
+        <dl className="mt-5 grid gap-4 sm:grid-cols-2">
+          <div>
+            <dt className="text-xs text-slate-500">Degree levels</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.degree_levels?.join(", ") || "Not available"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Eligible countries</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.eligible_countries?.join(", ") || "Not available"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Subject areas</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.subject_areas?.join(", ") || "Not available"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Minimum GPA (4.0 scale)</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.minimum_gpa ?? "Not available"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Minimum academic level</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.minimum_academic_level || "Not available"}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-slate-500">Required documents</dt>
+            <dd className="mt-1 font-medium text-slate-900">
+              {scholarship.required_documents?.join(", ") || "Not available"}
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+        <h2 className="text-base font-semibold text-slate-900">Source eligibility snapshot</h2>
+        {scholarship.source_name && (
+          <p className="mt-2 text-xs leading-5 text-slate-500">
+            Imported from {scholarship.source_name}; this may be outdated and is not treated as
+            verified criteria.
+          </p>
+        )}
         <p className="mt-3 whitespace-pre-line text-sm leading-7 text-slate-600">
           {scholarship.eligibility || "Eligibility information has not been provided."}
         </p>

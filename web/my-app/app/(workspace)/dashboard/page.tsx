@@ -3,15 +3,18 @@ import {
   ArrowRight,
   Award,
   BookOpenCheck,
+  Calculator,
   CalendarDays,
   CheckCircle2,
   Circle,
   FileText,
   GraduationCap,
   Plus,
+  UserRound,
 } from "lucide-react";
 import { PageHeading } from "@/components/ui/page-heading";
 import { getDashboardData } from "@/lib/services/dashboard-service";
+import { getStudentProfileProgress } from "@/lib/services/student-profile-progress";
 import { formatDate } from "@/lib/utils";
 import { requireUser } from "@/lib/supabase/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -19,21 +22,13 @@ import { createClient } from "@/lib/supabase/server";
 export default async function DashboardPage() {
   const user = await requireUser();
   const supabase = await createClient();
-  const [{ data: profile, error: profileError }, dashboard] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select("full_name")
-      .eq("id", user.id)
-      .maybeSingle(),
+  const [profileProgress, dashboard] = await Promise.all([
+    getStudentProfileProgress(supabase, user.id),
     getDashboardData(supabase, user.id),
   ]);
 
-  if (profileError) {
-    throw new Error(`Unable to load your profile: ${profileError.message}`);
-  }
-
   const firstName =
-    profile?.full_name?.trim().split(/\s+/)[0] ||
+    profileProgress.fullName.trim().split(/\s+/)[0] ||
     user.user_metadata.full_name?.toString().trim().split(/\s+/)[0] ||
     "there";
 
@@ -99,6 +94,66 @@ export default async function DashboardPage() {
             <p className="mt-1 text-xs font-medium text-slate-500">{label}</p>
           </Link>
         ))}
+      </section>
+
+      <section className="mt-5 rounded-lg border border-[#122023]/20 bg-[#e9e9e9] p-5 sm:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-[#e1fcad] text-[#122023]">
+              <UserRound size={18} />
+            </span>
+            <div>
+              <h2 className="text-sm font-semibold text-slate-900">
+                Student profile
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                {profileProgress.completed} of {profileProgress.total} profile
+                sections filled in
+              </p>
+            </div>
+          </div>
+          <div className="flex-1 lg:max-w-2xl">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-slate-700">Profile progress</span>
+              <span className="font-semibold text-slate-900">
+                {profileProgress.percent}%
+              </span>
+            </div>
+            <div
+              className="mt-2 h-2 overflow-hidden rounded-full bg-white"
+              role="progressbar"
+              aria-valuenow={profileProgress.percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Student profile completion"
+            >
+              <div
+                className="h-full rounded-full bg-[#122023] transition-all"
+                style={{ width: `${profileProgress.percent}%` }}
+              />
+            </div>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {profileProgress.sections.map((section) => (
+                <li
+                  key={section.label}
+                  className={`rounded-md px-2 py-1 text-[10px] font-medium ${
+                    section.complete
+                      ? "bg-[#e1fcad] text-[#122023]"
+                      : "bg-white text-slate-500"
+                  }`}
+                >
+                  {section.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Link
+            href="/onboarding"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#122023] px-3.5 py-2.5 text-xs font-medium text-[#e9e9e9] hover:bg-[#1e1e1f]"
+          >
+            Edit profile <ArrowRight size={14} />
+          </Link>
+        </div>
       </section>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.65fr)]">
@@ -244,6 +299,7 @@ export default async function DashboardPage() {
               {[
                 { label: "Find universities", href: "/universities", icon: GraduationCap },
                 { label: "Browse scholarships", href: "/scholarships", icon: Award },
+                { label: "Plan university costs", href: "/financial-planner", icon: Calculator },
                 { label: "Upload documents", href: "/documents", icon: FileText },
                 { label: "Review projects", href: "/projects", icon: BookOpenCheck },
               ].map(({ label, href, icon: Icon }) => (

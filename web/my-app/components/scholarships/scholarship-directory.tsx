@@ -2,46 +2,105 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Award, BadgeCheck, CalendarDays, Search } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  BadgeCheck,
+  CalendarDays,
+  Search,
+} from "lucide-react";
 import { SaveOpportunityButton } from "@/components/opportunities/save-opportunity-button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { evaluateScholarshipEligibility } from "@/lib/services/scholarship-eligibility";
 import { formatDate, getSafeExternalUrl } from "@/lib/utils";
-import type { Scholarship, University } from "@/types/database";
+import type { Scholarship, StudentProfile, University } from "@/types/database";
 
 export function ScholarshipDirectory({
   scholarships,
   universities,
   savedIds,
   userId,
+  studentProfile,
+  citizenshipCountry,
 }: {
   scholarships: Scholarship[];
   universities: University[];
   savedIds: string[];
   userId: string;
+  studentProfile: StudentProfile | null;
+  citizenshipCountry: string | null;
 }) {
   const [search, setSearch] = useState("");
   const [country, setCountry] = useState("All countries");
   const [fundingType, setFundingType] = useState("All funding");
+  const [degreeLevel, setDegreeLevel] = useState("All degree levels");
+  const [subjectArea, setSubjectArea] = useState("All subjects");
+  const [eligibleCountry, setEligibleCountry] = useState("Any citizenship");
+  const [minimumGpa, setMinimumGpa] = useState("");
+  const [deadlineStatus, setDeadlineStatus] = useState("Any deadline");
+  const [eligibilityCheckId, setEligibilityCheckId] = useState<string | null>(null);
   const universityNames = useMemo(
     () => new Map(universities.map((university) => [university.id, university.name])),
     [universities],
   );
   const countries = [...new Set(scholarships.map((item) => item.country))].sort();
   const fundingTypes = [...new Set(scholarships.map((item) => item.funding_type))].sort();
+  const degreeLevels = [
+    ...new Set(scholarships.flatMap((item) => item.degree_levels ?? [])),
+  ].sort();
+  const subjectAreas = [
+    ...new Set(scholarships.flatMap((item) => item.subject_areas ?? [])),
+  ].sort();
+  const eligibleCountries = [
+    ...new Set(scholarships.flatMap((item) => item.eligible_countries ?? [])),
+  ].sort();
   const importedScholarships = scholarships.filter((item) => item.source_name);
   const latestSourceDate = importedScholarships
     .map((item) => item.source_updated_at)
     .filter((date): date is string => date !== null)
     .sort()
     .at(-1);
+  const today = new Date().toISOString().slice(0, 10);
   const filtered = scholarships.filter((scholarship) => {
     const matchesCountry = country === "All countries" || scholarship.country === country;
     const matchesFunding = fundingType === "All funding" || scholarship.funding_type === fundingType;
+    const matchesDegree =
+      degreeLevel === "All degree levels" ||
+      scholarship.degree_levels?.includes(degreeLevel) === true;
+    const matchesSubject =
+      subjectArea === "All subjects" ||
+      scholarship.subject_areas?.includes(subjectArea) === true;
+    const matchesEligibilityCountry =
+      eligibleCountry === "Any citizenship" ||
+      scholarship.eligible_countries?.some(
+        (item) => item.toLowerCase() === eligibleCountry.toLowerCase(),
+      ) === true;
+    const matchesGpa =
+      minimumGpa === "" ||
+      (scholarship.minimum_gpa !== null &&
+        scholarship.minimum_gpa <= Number(minimumGpa));
+    const matchesDeadline =
+      deadlineStatus === "Any deadline" ||
+      (deadlineStatus === "Upcoming" &&
+        scholarship.deadline !== null &&
+        scholarship.deadline >= today) ||
+      (deadlineStatus === "Past" &&
+        scholarship.deadline !== null &&
+        scholarship.deadline < today);
     const universityName = scholarship.university_id
       ? universityNames.get(scholarship.university_id) ?? ""
       : "";
     const searchText = `${scholarship.name} ${scholarship.country} ${scholarship.funding_type} ${scholarship.award ?? ""} ${scholarship.eligibility ?? ""} ${scholarship.source_name ?? ""} ${universityName}`.toLowerCase();
-    return matchesCountry && matchesFunding && searchText.includes(search.trim().toLowerCase());
+    return (
+      matchesCountry &&
+      matchesFunding &&
+      matchesDegree &&
+      matchesSubject &&
+      matchesEligibilityCountry &&
+      matchesGpa &&
+      matchesDeadline &&
+      searchText.includes(search.trim().toLowerCase())
+    );
   });
 
   if (!scholarships.length) {
@@ -67,7 +126,11 @@ export function ScholarshipDirectory({
           Confirm status and deadlines with the source before applying.
         </p>
       )}
-      <div className="mb-5 grid gap-3 md:grid-cols-[1fr_auto_auto]">
+      <p className="mb-4 text-xs leading-5 text-slate-500">
+        Eligibility checks use structured criteria and your saved profile only. Imported free-text
+        eligibility is shown as a source snapshot and is not used to determine a match.
+      </p>
+      <div className="mb-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <label className="relative">
           <span className="sr-only">Search scholarships</span>
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -95,6 +158,56 @@ export function ScholarshipDirectory({
         >
           <option>All funding</option>
           {fundingTypes.map((item) => <option key={item}>{item}</option>)}
+        </select>
+        <select
+          value={degreeLevel}
+          onChange={(event) => setDegreeLevel(event.target.value)}
+          aria-label="Filter by degree level"
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-[#122023] focus:ring-2 focus:ring-[#e1fcad]"
+        >
+          <option>All degree levels</option>
+          {degreeLevels.map((item) => <option key={item}>{item}</option>)}
+        </select>
+        <select
+          value={subjectArea}
+          onChange={(event) => setSubjectArea(event.target.value)}
+          aria-label="Filter by subject area"
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-[#122023] focus:ring-2 focus:ring-[#e1fcad]"
+        >
+          <option>All subjects</option>
+          {subjectAreas.map((item) => <option key={item}>{item}</option>)}
+        </select>
+        <select
+          value={eligibleCountry}
+          onChange={(event) => setEligibleCountry(event.target.value)}
+          aria-label="Filter by eligible citizenship"
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-[#122023] focus:ring-2 focus:ring-[#e1fcad]"
+        >
+          <option>Any citizenship</option>
+          {eligibleCountries.map((item) => <option key={item}>{item}</option>)}
+        </select>
+        <label className="relative">
+          <span className="sr-only">Maximum listed minimum GPA</span>
+          <input
+            type="number"
+            min="0"
+            max="4"
+            step="0.01"
+            value={minimumGpa}
+            onChange={(event) => setMinimumGpa(event.target.value)}
+            placeholder="Minimum GPA up to (4.0)"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-[#122023] focus:ring-2 focus:ring-[#e1fcad]"
+          />
+        </label>
+        <select
+          value={deadlineStatus}
+          onChange={(event) => setDeadlineStatus(event.target.value)}
+          aria-label="Filter by deadline"
+          className="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none focus:border-[#122023] focus:ring-2 focus:ring-[#e1fcad]"
+        >
+          <option>Any deadline</option>
+          <option>Upcoming</option>
+          <option>Past</option>
         </select>
       </div>
 
@@ -152,6 +265,66 @@ export function ScholarshipDirectory({
               <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">
                 {scholarship.eligibility || "Eligibility details have not been provided."}
               </p>
+              <dl className="mt-3 grid gap-2 text-xs text-slate-500 sm:grid-cols-2">
+                <div>
+                  <dt className="font-medium text-slate-600">Provider</dt>
+                  <dd>{scholarship.provider || "Not available"}</dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-slate-600">Coverage</dt>
+                  <dd>
+                    {[
+                      scholarship.tuition_coverage,
+                      scholarship.accommodation_coverage,
+                      scholarship.monthly_stipend !== null
+                        ? `Stipend ${scholarship.monthly_stipend.toLocaleString()}`
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || "Not available"}
+                  </dd>
+                </div>
+              </dl>
+              <button
+                type="button"
+                onClick={() =>
+                  setEligibilityCheckId((current) =>
+                    current === scholarship.id ? null : scholarship.id,
+                  )
+                }
+                aria-expanded={eligibilityCheckId === scholarship.id}
+                className="mt-4 rounded-lg border border-[#122023]/20 px-3 py-2 text-xs font-semibold text-[#122023] hover:bg-white"
+              >
+                {eligibilityCheckId === scholarship.id
+                  ? "Hide eligibility check"
+                  : "Check my profile"}
+              </button>
+              {eligibilityCheckId === scholarship.id && (
+                <div
+                  role="status"
+                  className="mt-3 rounded-lg border border-slate-200 bg-white p-3"
+                >
+                  {(() => {
+                    const result = evaluateScholarshipEligibility(
+                      scholarship,
+                      studentProfile,
+                      citizenshipCountry,
+                    );
+                    return (
+                      <>
+                        <p className="text-sm font-semibold text-slate-900">
+                          {result.status}
+                        </p>
+                        <ul className="mt-2 list-inside list-disc space-y-1 text-xs leading-5 text-slate-600">
+                          {result.reasons.map((reason) => (
+                            <li key={reason}>{reason}</li>
+                          ))}
+                        </ul>
+                      </>
+                    );
+                  })()}
+                </div>
+              )}
               {scholarship.source_name && (
                 <p className="mt-3 text-[11px] text-slate-400">
                   Source: {scholarship.source_name}

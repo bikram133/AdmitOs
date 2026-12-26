@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   BookOpenCheck,
+  Calculator,
   FileText,
   FolderKanban,
   GraduationCap,
@@ -13,14 +14,17 @@ import {
   PenLine,
   Sparkles,
   Target,
+  UserRound,
 } from "lucide-react";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 const navigation = [
   { label: "Overview", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Student profile", href: "/onboarding", icon: UserRound },
   { label: "Applications", href: "/applications", icon: BookOpenCheck },
   { label: "Universities", href: "/universities", icon: GraduationCap },
+  { label: "Financial planner", href: "/financial-planner", icon: Calculator },
   { label: "Chance Me", href: "/chance-me", icon: Target },
   { label: "Scholarships", href: "/scholarships", icon: Sparkles },
   { label: "Projects", href: "/projects", icon: FolderKanban },
@@ -64,7 +68,7 @@ export function AppShell({
             <span className="grid size-9 place-items-center rounded-lg bg-[#1e1e1f] text-[#e1fcad]">
               <GraduationCap size={19} />
             </span>
-            <span className="text-[16px] tracking-tight">AdmitOS</span>
+            <span className="text-[16px] tracking-tight">AdmitUS</span>
           </Link>
 
           <p className="hidden text-[10px] font-medium uppercase tracking-[0.18em] text-[#e9e9e9]/70 lg:block">

@@ -15,6 +15,25 @@ export type DocumentType =
   | "Recommendation"
   | "Other";
 
+export type EssayType =
+  | "Common Application Personal Statement"
+  | "Supplemental Essays"
+  | "Scholarship Essays"
+  | "Personal Statements"
+  | "Statements of Purpose";
+export type EssayStatus = "Draft" | "Completed";
+
+export type UniversityCostField =
+  | "annual_tuition"
+  | "accommodation"
+  | "food"
+  | "transportation"
+  | "insurance"
+  | "books"
+  | "other_expenses"
+  | "annual_scholarships"
+  | "annual_financial_aid";
+
 export function isApplicationStatus(value: string): value is ApplicationStatus {
   return [
     "Planning",
@@ -41,6 +60,20 @@ export function isDocumentType(value: string): value is DocumentType {
   ].includes(value);
 }
 
+export function isEssayType(value: string): value is EssayType {
+  return [
+    "Common Application Personal Statement",
+    "Supplemental Essays",
+    "Scholarship Essays",
+    "Personal Statements",
+    "Statements of Purpose",
+  ].includes(value);
+}
+
+export function isEssayStatus(value: string): value is EssayStatus {
+  return ["Draft", "Completed"].includes(value);
+}
+
 type Table<Row, Insert, Update = Partial<Insert>> = {
   Row: Row;
   Insert: Insert;
@@ -53,6 +86,7 @@ type ProfileRow = {
   full_name: string;
   email: string;
   country: string | null;
+  citizenship_country: string | null;
   avatar_url: string | null;
   created_at: string;
   updated_at: string;
@@ -63,7 +97,15 @@ type StudentProfileRow = {
   user_id: string;
   intended_major: string | null;
   academic_level: string | null;
+  school_name: string | null;
+  admission_year: number | null;
   gpa: number | null;
+  gpa_scale: number;
+  academic_percentage: number | null;
+  sat_score: number | null;
+  act_score: number | null;
+  ielts_score: number | null;
+  toefl_score: number | null;
   graduation_year: number | null;
   target_countries: string[];
   budget: number | null;
@@ -76,15 +118,32 @@ type UniversityRow = {
   id: string;
   name: string;
   country: string;
-  city: string;
+  city: string | null;
   website: string | null;
+  official_website: string | null;
   description: string | null;
   tuition_fee: number | null;
+  living_expenses_usd: number | null;
+  tuition_min_usd: number | null;
+  tuition_max_usd: number | null;
+  degree_levels: string[] | null;
+  subject_areas: string[] | null;
+  scholarship_available: boolean | null;
+  financial_aid_available: boolean | null;
+  sat_requirement: "Required" | "Optional" | "Not required" | null;
+  minimum_sat_score: number | null;
+  minimum_ielts_score: number | null;
+  minimum_toefl_score: number | null;
   application_deadline: string | null;
   qs_world_rank: number | null;
   qs_rank_year: number | null;
-  acceptance_rate: number | string | null;
+  acceptance_rate: number | null;
+  acceptance_rate_display: string;
   application_link: string | null;
+  avg_gpa_admitted: number;
+  avg_sat_admitted: number;
+  tuition_per_year_usd: string;
+  employment_rate: number;
   acceptance_rate_source_url: string | null;
   acceptance_rate_verified_at: string | null;
   entry_cycle: string | null;
@@ -113,7 +172,29 @@ type ScholarshipRow = {
   source_status: string | null;
   source_updated_at: string | null;
   source_fingerprint: string | null;
+  provider: string | null;
+  degree_levels: string[] | null;
+  eligible_countries: string[] | null;
+  subject_areas: string[] | null;
+  minimum_gpa: number | null;
+  minimum_academic_level: string | null;
+  tuition_coverage: string | null;
+  accommodation_coverage: string | null;
+  monthly_stipend: number | null;
+  travel_allowance: number | null;
+  required_documents: string[] | null;
+  application_url: string | null;
+  eligibility_verified: boolean;
   created_at: string;
+};
+
+type UniversityComparisonRow = {
+  id: string;
+  user_id: string;
+  title: string;
+  university_ids: string[];
+  created_at: string;
+  updated_at: string;
 };
 
 type EssayDraftRow = {
@@ -122,6 +203,44 @@ type EssayDraftRow = {
   title: string;
   prompt: string;
   content: string;
+  university_id: string | null;
+  essay_type: EssayType;
+  status: EssayStatus;
+  revision_number: number;
+  created_at: string;
+  updated_at: string;
+};
+
+type EssayDraftVersionRow = {
+  id: string;
+  essay_draft_id: string;
+  user_id: string;
+  revision_number: number;
+  title: string;
+  prompt: string;
+  content: string;
+  university_id: string | null;
+  essay_type: EssayType;
+  status: EssayStatus;
+  created_at: string;
+};
+
+type UniversityCostPlanRow = {
+  id: string;
+  user_id: string;
+  university_id: string;
+  degree_years: number;
+  annual_tuition: number | null;
+  accommodation: number | null;
+  food: number | null;
+  transportation: number | null;
+  insurance: number | null;
+  books: number | null;
+  other_expenses: number | null;
+  annual_scholarships: number | null;
+  annual_financial_aid: number | null;
+  verified_fields: UniversityCostField[];
+  verification_source_url: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -176,8 +295,50 @@ type ProjectRow = {
   description: string;
   technologies: string[];
   project_url: string | null;
+  github_url: string | null;
+  project_date: string | null;
   status: ProjectStatus;
   created_at: string;
+  updated_at: string;
+};
+
+type ExtracurricularActivityRow = {
+  id: string;
+  user_id: string;
+  activity_name: string;
+  organization: string | null;
+  position: string | null;
+  description: string;
+  start_date: string | null;
+  end_date: string | null;
+  hours_per_week: number | null;
+  achievements: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+type AwardRow = {
+  id: string;
+  user_id: string;
+  award_name: string;
+  issuing_organization: string | null;
+  level: "School" | "National" | "International" | null;
+  year: number | null;
+  description: string;
+  created_at: string;
+  updated_at: string;
+};
+
+type ResearchExperienceRow = {
+  id: string;
+  user_id: string;
+  title: string;
+  research_area: string | null;
+  publication_status: string | null;
+  publication_url: string | null;
+  description: string;
+  created_at: string;
+  updated_at: string;
 };
 
 type DocumentRow = {
@@ -210,6 +371,7 @@ export type Database = {
           full_name?: string;
           email: string;
           country?: string | null;
+          citizenship_country?: string | null;
           avatar_url?: string | null;
         }
       >;
@@ -219,7 +381,15 @@ export type Database = {
           user_id: string;
           intended_major?: string | null;
           academic_level?: string | null;
+          school_name?: string | null;
+          admission_year?: number | null;
           gpa?: number | null;
+          gpa_scale?: number;
+          academic_percentage?: number | null;
+          sat_score?: number | null;
+          act_score?: number | null;
+          ielts_score?: number | null;
+          toefl_score?: number | null;
           graduation_year?: number | null;
           target_countries?: string[];
           budget?: number | null;
@@ -231,15 +401,32 @@ export type Database = {
         {
           name: string;
           country: string;
-          city?: string;
+          city?: string | null;
           website?: string | null;
+          official_website?: string | null;
           description?: string | null;
           tuition_fee?: number | null;
+          living_expenses_usd?: number | null;
+          tuition_min_usd?: number | null;
+          tuition_max_usd?: number | null;
+          degree_levels?: string[] | null;
+          subject_areas?: string[] | null;
+          scholarship_available?: boolean | null;
+          financial_aid_available?: boolean | null;
+          sat_requirement?: UniversityRow["sat_requirement"];
+          minimum_sat_score?: number | null;
+          minimum_ielts_score?: number | null;
+          minimum_toefl_score?: number | null;
           application_deadline?: string | null;
           qs_world_rank?: number | null;
           qs_rank_year?: number | null;
-          acceptance_rate?: number | string | null;
+          acceptance_rate?: number | null;
+          acceptance_rate_display?: string;
           application_link?: string | null;
+          avg_gpa_admitted?: number;
+          avg_sat_admitted?: number;
+          tuition_per_year_usd?: string;
+          employment_rate?: number;
           acceptance_rate_source_url?: string | null;
           acceptance_rate_verified_at?: string | null;
           entry_cycle?: string | null;
@@ -268,6 +455,46 @@ export type Database = {
           source_status?: string | null;
           source_updated_at?: string | null;
           source_fingerprint?: string | null;
+          provider?: string | null;
+          degree_levels?: string[] | null;
+          eligible_countries?: string[] | null;
+          subject_areas?: string[] | null;
+          minimum_gpa?: number | null;
+          minimum_academic_level?: string | null;
+          tuition_coverage?: string | null;
+          accommodation_coverage?: string | null;
+          monthly_stipend?: number | null;
+          travel_allowance?: number | null;
+          required_documents?: string[] | null;
+          application_url?: string | null;
+          eligibility_verified?: boolean;
+        }
+      >;
+      university_comparisons: Table<
+        UniversityComparisonRow,
+        {
+          user_id: string;
+          title: string;
+          university_ids: string[];
+        }
+      >;
+      university_cost_plans: Table<
+        UniversityCostPlanRow,
+        {
+          user_id: string;
+          university_id: string;
+          degree_years?: number;
+          annual_tuition?: number | null;
+          accommodation?: number | null;
+          food?: number | null;
+          transportation?: number | null;
+          insurance?: number | null;
+          books?: number | null;
+          other_expenses?: number | null;
+          annual_scholarships?: number | null;
+          annual_financial_aid?: number | null;
+          verified_fields?: UniversityCostField[];
+          verification_source_url?: string | null;
         }
       >;
       essay_drafts: Table<
@@ -277,6 +504,23 @@ export type Database = {
           title?: string;
           prompt?: string;
           content?: string;
+          university_id?: string | null;
+          essay_type?: EssayType;
+          status?: EssayStatus;
+        }
+      >;
+      essay_draft_versions: Table<
+        EssayDraftVersionRow,
+        {
+          essay_draft_id: string;
+          user_id: string;
+          revision_number: number;
+          title: string;
+          prompt: string;
+          content: string;
+          university_id?: string | null;
+          essay_type: EssayType;
+          status: EssayStatus;
         }
       >;
       application_checklists: Table<
@@ -323,7 +567,45 @@ export type Database = {
           description?: string;
           technologies?: string[];
           project_url?: string | null;
+          github_url?: string | null;
+          project_date?: string | null;
           status?: ProjectStatus;
+        }
+      >;
+      extracurricular_activities: Table<
+        ExtracurricularActivityRow,
+        {
+          user_id: string;
+          activity_name: string;
+          organization?: string | null;
+          position?: string | null;
+          description?: string;
+          start_date?: string | null;
+          end_date?: string | null;
+          hours_per_week?: number | null;
+          achievements?: string | null;
+        }
+      >;
+      awards: Table<
+        AwardRow,
+        {
+          user_id: string;
+          award_name: string;
+          issuing_organization?: string | null;
+          level?: AwardRow["level"];
+          year?: number | null;
+          description?: string;
+        }
+      >;
+      research_experience: Table<
+        ResearchExperienceRow,
+        {
+          user_id: string;
+          title: string;
+          research_area?: string | null;
+          publication_status?: string | null;
+          publication_url?: string | null;
+          description?: string;
         }
       >;
       documents: Table<
@@ -358,6 +640,10 @@ export type Application = Database["public"]["Tables"]["applications"]["Row"];
 export type University = Database["public"]["Tables"]["universities"]["Row"];
 export type Scholarship = Database["public"]["Tables"]["scholarships"]["Row"];
 export type EssayDraft = Database["public"]["Tables"]["essay_drafts"]["Row"];
+export type EssayDraftVersion =
+  Database["public"]["Tables"]["essay_draft_versions"]["Row"];
+export type UniversityCostPlan =
+  Database["public"]["Tables"]["university_cost_plans"]["Row"];
 export type ApplicationChecklist =
   Database["public"]["Tables"]["application_checklists"]["Row"];
 export type ApplicationEssay =

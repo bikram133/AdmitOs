@@ -19,7 +19,7 @@ const descriptions: Record<AuthMode, string> = {
   login: "Sign in to pick up where you left off.",
   signup: "Start organizing your college application journey.",
   forgot: "We’ll send a secure link to your email address.",
-  reset: "Choose a strong password for your AdmitOS account.",
+  reset: "Choose a strong password for your AdmitUS account.",
 };
 
 export function AuthCard({ mode }: { mode: AuthMode }) {
@@ -115,7 +115,7 @@ export function AuthCard({ mode }: { mode: AuthMode }) {
         <span className="grid size-9 place-items-center rounded-lg bg-[#122023] text-[#e1fcad]">
           <GraduationCap size={20} />
         </span>
-        AdmitOS
+        AdmitUS
       </Link>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_16px_50px_-36px_rgba(15,35,60,0.45)] sm:p-8">
@@ -224,7 +224,7 @@ export function AuthCard({ mode }: { mode: AuthMode }) {
                 Forgot password?
               </Link>
               <p className="text-center text-slate-500">
-                New to AdmitOS?{" "}
+                New to AdmitUS?{" "}
                 <Link href="/signup" className="font-medium text-[#122023] hover:text-[#1e1e1f]">
                   Create an account
                 </Link>
@@ -247,7 +247,7 @@ export function AuthCard({ mode }: { mode: AuthMode }) {
         </div>
       </div>
       <p className="mt-5 text-center text-xs leading-5 text-slate-400">
-        By continuing, you agree to use AdmitOS responsibly and keep your account secure.
+        By continuing, you agree to use AdmitUS responsibly and keep your account secure.
       </p>
     </div>
   );

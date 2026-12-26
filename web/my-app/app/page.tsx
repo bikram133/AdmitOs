@@ -32,6 +32,13 @@ const workflow = [
   },
   {
     number: "04",
+    icon: CalendarDays,
+    title: "Find Scholarships",
+    description: "Grab opportunities to help fund your education.",
+    comingSoon: false,
+  },
+  {
+    number: "05",
     icon: Bot,
     title: "AI guidance",
     description: "Planned tools for essays and application questions.",
@@ -48,7 +55,7 @@ export default function Home() {
             <span className="grid size-9 place-items-center bg-[#122023] text-[#e1fcad]">
               <GraduationCap size={19} />
             </span>
-            <span className="text-[16px] tracking-tight">AdmitOS</span>
+            <span className="text-[16px] tracking-tight">AdmitUS</span>
           </Link>
           <nav aria-label="Account" className="flex items-center gap-2">
             <Link
@@ -180,7 +187,7 @@ export default function Home() {
       </section>
 
       <footer className="mx-auto flex max-w-[1320px] flex-col gap-2 px-5 py-6 text-xs text-[#1e1e1f]/70 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <span className="font-semibold text-[#122023]">AdmitOS</span>
+        <span className="font-semibold text-[#122023]">AdmitUS</span>
         <span>Make the next step a little clearer.</span>
       </footer>
     </main>

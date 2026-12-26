@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AdmitOS | Your college application workspace",
-    template: "%s | AdmitOS",
+    default: "AdmitUS | Your college application workspace",
+    template: "%s | AdmitUS",
   },
   description:
     "Discover universities, organize applications, and keep your college journey on track.",

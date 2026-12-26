@@ -29,11 +29,18 @@ export function ProfileSettingsForm({
     const formData = new FormData(event.currentTarget);
     const fullName = String(formData.get("fullName") ?? "").trim();
     const country = String(formData.get("country") ?? "").trim();
+    const citizenshipCountry = String(
+      formData.get("citizenshipCountry") ?? "",
+    ).trim();
 
     try {
       const { error } = await createClient()
         .from("profiles")
-        .update({ full_name: fullName, country: country || null })
+        .update({
+          full_name: fullName,
+          country: country || null,
+          citizenship_country: citizenshipCountry || null,
+        })
         .eq("id", userId)
         .select("id")
         .single();
@@ -81,12 +88,21 @@ export function ProfileSettingsForm({
             />
           </label>
           <label className="text-xs font-medium text-slate-600 sm:col-span-2">
-            Country
+            Current country
             <input
               name="country"
               defaultValue={profile.country ?? ""}
               className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#122023] focus:ring-2 focus:ring-[#e1fcad]"
-              placeholder="Country of residence"
+              placeholder="Country where you live"
+            />
+          </label>
+          <label className="text-xs font-medium text-slate-600 sm:col-span-2">
+            Country of citizenship
+            <input
+              name="citizenshipCountry"
+              defaultValue={profile.citizenship_country ?? ""}
+              className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm outline-none focus:border-[#122023] focus:ring-2 focus:ring-[#e1fcad]"
+              placeholder="Country of citizenship"
             />
           </label>
         </div>

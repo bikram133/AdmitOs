@@ -61,9 +61,15 @@ export function ProjectManager({
     const title = String(formData.get("title") ?? "").trim();
     const rawUrl = String(formData.get("projectUrl") ?? "").trim();
     const projectUrl = getSafeExternalUrl(rawUrl);
+    const rawGithubUrl = String(formData.get("githubUrl") ?? "").trim();
+    const githubUrl = getSafeExternalUrl(rawGithubUrl);
     const rawStatus = String(formData.get("status") ?? "");
     if (rawUrl && !projectUrl) {
       setErrorMessage("Enter a valid http or https project URL.");
+      return;
+    }
+    if (rawGithubUrl && !githubUrl) {
+      setErrorMessage("Enter a valid http or https GitHub URL.");
       return;
     }
     if (!isProjectStatus(rawStatus)) {
@@ -82,6 +88,8 @@ export function ProjectManager({
           .map((technology) => technology.trim())
           .filter(Boolean),
         project_url: projectUrl,
+        github_url: githubUrl,
+        project_date: String(formData.get("projectDate") ?? "") || null,
         status: rawStatus,
       };
       const result = await saveProject(
@@ -197,6 +205,25 @@ export function ProjectManager({
                 defaultValue={editingProject?.project_url ?? ""}
                 className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-[#122023] focus:ring-2 focus:ring-[#e1fcad]"
                 placeholder="https://"
+              />
+            </label>
+            <label className="text-xs font-medium text-slate-600">
+              GitHub URL
+              <input
+                name="githubUrl"
+                type="url"
+                defaultValue={editingProject?.github_url ?? ""}
+                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-[#122023] focus:ring-2 focus:ring-[#e1fcad]"
+                placeholder="https://github.com/..."
+              />
+            </label>
+            <label className="text-xs font-medium text-slate-600">
+              Project date
+              <input
+                name="projectDate"
+                type="date"
+                defaultValue={editingProject?.project_date ?? ""}
+                className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-[#122023] focus:ring-2 focus:ring-[#e1fcad]"
               />
             </label>
             <label className="text-xs font-medium text-slate-600">
@@ -344,6 +371,16 @@ export function ProjectManager({
                   </a>
                 ) : (
                   <span className="text-xs text-slate-400">No link</span>
+                )}
+                {getSafeExternalUrl(project.github_url) && (
+                  <a
+                    href={getSafeExternalUrl(project.github_url) ?? undefined}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#122023] hover:text-[#1e1e1f]"
+                  >
+                    GitHub <ExternalLink size={13} />
+                  </a>
                 )}
               </div>
             </article>

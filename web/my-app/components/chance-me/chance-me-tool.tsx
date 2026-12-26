@@ -6,7 +6,6 @@ import { PageHeading } from "@/components/ui/page-heading";
 import { formatDate, getSafeExternalUrl } from "@/lib/utils";
 import {
   calculateAdmissionChance,
-  formatAcceptanceRate,
   type ChanceResult,
   type SatPolicy,
 } from "@/lib/services/chance-calculator";
@@ -100,7 +99,11 @@ export function ChanceMeTool({
             awardsScore: readNumber(awardsScore),
             firstGeneration: parsedFirstGeneration,
             academicPreparationScore: readNumber(academicPreparationScore),
-            acceptanceRate: university.acceptance_rate,
+            acceptanceRate:
+              university.acceptance_rate !== null &&
+              university.acceptance_rate > 0
+                ? university.acceptance_rate
+                : null,
           }),
         ]),
       ),
@@ -380,7 +383,11 @@ export function ChanceMeTool({
                     <p className="mt-1 text-sm text-slate-500">{university.country}</p>
                     <p className="mt-4 text-sm text-slate-500">
                       Calculate to see an estimate. Acceptance rate:{" "}
-                      {formatAcceptanceRate(university.acceptance_rate)}.
+                      {university.acceptance_rate !== null &&
+                      university.acceptance_rate > 0
+                        ? university.acceptance_rate_display
+                        : "Not available"}
+                      .
                     </p>
                   </article>
                 );
@@ -419,7 +426,10 @@ export function ChanceMeTool({
                     <div>
                       <p className="text-[11px] text-slate-500">Acceptance rate</p>
                       <p className="mt-1 text-sm font-medium text-slate-800">
-                        {formatAcceptanceRate(university.acceptance_rate)}
+                        {university.acceptance_rate !== null &&
+                        university.acceptance_rate > 0
+                          ? university.acceptance_rate_display
+                          : "Not available"}
                       </p>
                     </div>
                     <div>

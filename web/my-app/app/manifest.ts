@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AdmitOS",
-    short_name: "AdmitOS",
+    name: "AdmitUS",
+    short_name: "AdmitUS",
     description: "Your college application workspace",
     start_url: "/",
     display: "standalone",

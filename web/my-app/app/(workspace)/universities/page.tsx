@@ -1,15 +1,20 @@
 import { UniversityDirectory } from "@/components/universities/university-directory";
 import { PageHeading } from "@/components/ui/page-heading";
-import { listSavedUniversityIds, listUniversities } from "@/lib/services/university-service";
+import {
+  listSavedUniversityIds,
+  listUniversities,
+  listUniversityComparisons,
+} from "@/lib/services/university-service";
 import { requireUser } from "@/lib/supabase/auth";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function UniversitiesPage() {
   const user = await requireUser();
   const supabase = await createClient();
-  const [universities, savedIds] = await Promise.all([
+  const [universities, savedIds, savedComparisons] = await Promise.all([
     listUniversities(supabase),
     listSavedUniversityIds(supabase, user.id),
+    listUniversityComparisons(supabase, user.id),
   ]);
 
   return (
@@ -22,6 +27,7 @@ export default async function UniversitiesPage() {
       <UniversityDirectory
         universities={universities}
         savedIds={savedIds}
+        savedComparisons={savedComparisons}
         userId={user.id}
       />
     </>

@@ -22,6 +22,8 @@ export async function saveProject(
     description: string;
     technologies: string[];
     project_url: string | null;
+    github_url: string | null;
+    project_date: string | null;
     status: ProjectStatus;
   },
   projectId?: string,

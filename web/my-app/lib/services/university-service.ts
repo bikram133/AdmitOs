@@ -38,6 +38,22 @@ export async function listSavedUniversityIds(
   return (data ?? []).map((item) => item.university_id);
 }
 
+export async function listUniversityComparisons(
+  client: Client,
+  userId: string,
+) {
+  const { data, error } = await client
+    .from("university_comparisons")
+    .select("*")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw new Error(`Unable to load university comparisons: ${error.message}`);
+  }
+  return data ?? [];
+}
+
 export async function setUniversitySaved(
   client: Client,
   userId: string,

@@ -9,7 +9,7 @@ export default function AuthErrorPage() {
           <span className="grid size-9 place-items-center rounded-lg bg-[#122023] text-[#e1fcad]">
             <GraduationCap size={20} />
           </span>
-          AdmitOS
+          AdmitUS
         </Link>
         <span className="mx-auto grid size-11 place-items-center rounded-full bg-amber-50 text-amber-700">
           <AlertCircle size={20} />

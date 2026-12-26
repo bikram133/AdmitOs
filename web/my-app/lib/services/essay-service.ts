@@ -1,8 +1,15 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database, EssayDraft } from "@/types/database";
+import type {
+  Database,
+  EssayDraft,
+  EssayDraftVersion,
+} from "@/types/database";
 
 type Client = SupabaseClient<Database>;
-export type EssayDraftFields = Pick<EssayDraft, "title" | "prompt" | "content">;
+export type EssayDraftFields = Pick<
+  EssayDraft,
+  "title" | "prompt" | "content" | "university_id" | "essay_type" | "status"
+>;
 
 export async function listEssayDrafts(client: Client, userId: string) {
   const { data, error } = await client
@@ -60,4 +67,22 @@ export async function deleteEssayDraft(
     .eq("user_id", userId);
 
   if (error) throw new Error(`Unable to delete essay draft: ${error.message}`);
+}
+
+export async function listEssayDraftVersions(
+  client: Client,
+  userId: string,
+  draftId: string,
+): Promise<EssayDraftVersion[]> {
+  const { data, error } = await client
+    .from("essay_draft_versions")
+    .select("*")
+    .eq("user_id", userId)
+    .eq("essay_draft_id", draftId)
+    .order("revision_number", { ascending: false });
+
+  if (error) {
+    throw new Error(`Unable to load essay version history: ${error.message}`);
+  }
+  return data ?? [];
 }
