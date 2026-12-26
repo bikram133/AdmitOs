@@ -14,5 +14,14 @@ export function getSupabaseConfig() {
     );
   }
 
+  try {
+    const parsedUrl = new URL(url);
+    if (parsedUrl.protocol !== "https:" && parsedUrl.protocol !== "http:") {
+      throw new Error("Invalid protocol");
+    }
+  } catch {
+    throw new Error("NEXT_PUBLIC_SUPABASE_URL must be a valid HTTP(S) URL.");
+  }
+
   return { url, key };
 }

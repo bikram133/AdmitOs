@@ -42,6 +42,41 @@ AI tools are marked as coming soon throughout the site. The preview page does no
 ## Validation
 
 ```bash
-npm run lint
-npm run build
+npm run check
 ```
+
+## Production deployment
+
+### Supabase
+
+1. Apply every SQL migration in `supabase/migrations` in filename order.
+2. Configure Supabase Authentication:
+   - Set the site URL to the deployed app URL.
+   - Allow `${APP_URL}/auth/callback` as a redirect URL.
+   - Restrict CORS and auth settings to the deployment origin.
+3. Confirm RLS policies are enabled and the `student-documents` storage bucket remains private.
+
+### Environment variables
+
+Set these in the deployment platform:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` or `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `NEXT_PUBLIC_APP_URL`
+- `COLLEGEAI_API_KEY` only if CollegeAI autocomplete is enabled
+
+`SUPABASE_SERVICE_ROLE_KEY` is for migration/import scripts only. Never expose it to Next.js client code or a `NEXT_PUBLIC_` variable.
+
+### Container
+
+The app supports a standalone Next.js container:
+
+```bash
+docker build -t admitos ./web/my-app
+docker run --rm -p 3000:3000 \
+  -e NEXT_PUBLIC_SUPABASE_URL="$NEXT_PUBLIC_SUPABASE_URL" \
+  -e NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" \
+  admitos
+```
+
+For production, set `NEXT_PUBLIC_APP_URL` to the public HTTPS origin and ensure the Supabase redirect allowlist matches it.

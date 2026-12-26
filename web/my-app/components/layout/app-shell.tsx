@@ -11,7 +11,6 @@ import {
   LogOut,
   MessageSquareText,
   PenLine,
-  Settings,
   Sparkles,
   Target,
 } from "lucide-react";
