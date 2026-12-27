@@ -43,13 +43,15 @@ export const config = {
   matcher: [
     "/onboarding/:path*",
     "/dashboard/:path*",
-    "/applications/:path*",
+
     "/universities/:path*",
     "/financial-planner/:path*",
     "/scholarships/:path*",
+    "/scholarship-applications/:path*",
+    "/application-lab/:path*",
     "/essays/:path*",
     "/assistant/:path*",
-    "/projects/:path*",
+
     "/documents/:path*",
     "/settings/:path*",
   ],

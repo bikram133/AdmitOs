@@ -90,7 +90,7 @@ export function ScholarshipDirectory({
     const universityName = scholarship.university_id
       ? universityNames.get(scholarship.university_id) ?? ""
       : "";
-    const searchText = `${scholarship.name} ${scholarship.country} ${scholarship.funding_type} ${scholarship.award ?? ""} ${scholarship.eligibility ?? ""} ${scholarship.source_name ?? ""} ${universityName}`.toLowerCase();
+    const searchText = `${scholarship.name} ${scholarship.country} ${scholarship.region ?? ""} ${scholarship.degree_level ?? ""} ${scholarship.funding_type} ${scholarship.typical_amount ?? ""} ${scholarship.requirements ?? ""} ${scholarship.who_should_apply ?? ""} ${scholarship.data_note ?? ""}`.toLowerCase();
     return (
       matchesCountry &&
       matchesFunding &&
@@ -257,33 +257,54 @@ export function ScholarshipDirectory({
                   </span>
                 )}
               </div>
-              {scholarship.award && (
+              {scholarship.typical_amount && (
                 <p className="mt-3 text-sm font-medium text-slate-800">
-                  Award listed: {scholarship.award}
+                  Typical amount: {scholarship.typical_amount}
                 </p>
               )}
+              <Link href="/application-lab/new" className="mt-3 inline-block rounded-md bg-[#122023] px-3 py-1.5 text-xs font-semibold text-white">
+                Start Application
+              </Link>
               <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">
-                {scholarship.eligibility || "Eligibility details have not been provided."}
+                {scholarship.requirements || "Requirements not provided."}
               </p>
+              {scholarship.who_should_apply && (
+                <p className="mt-2 text-xs text-slate-500">
+                  Who should apply: {scholarship.who_should_apply}
+                </p>
+              )}
               <dl className="mt-3 grid gap-2 text-xs text-slate-500 sm:grid-cols-2">
-                <div>
-                  <dt className="font-medium text-slate-600">Provider</dt>
-                  <dd>{scholarship.provider || "Not available"}</dd>
-                </div>
-                <div>
-                  <dt className="font-medium text-slate-600">Coverage</dt>
-                  <dd>
-                    {[
-                      scholarship.tuition_coverage,
-                      scholarship.accommodation_coverage,
-                      scholarship.monthly_stipend !== null
-                        ? `Stipend ${scholarship.monthly_stipend.toLocaleString()}`
-                        : null,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ") || "Not available"}
-                  </dd>
-                </div>
+                {scholarship.region && (
+                  <div>
+                    <dt className="font-medium text-slate-600">Region</dt>
+                    <dd>{scholarship.region}</dd>
+                  </div>
+                )}
+                {scholarship.degree_level && (
+                  <div>
+                    <dt className="font-medium text-slate-600">Degree level</dt>
+                    <dd>{scholarship.degree_level}</dd>
+                  </div>
+                )}
+                {scholarship.language && (
+                  <div>
+                    <dt className="font-medium text-slate-600">Language</dt>
+                    <dd>{scholarship.language}</dd>
+                  </div>
+                )}
+                {scholarship.typical_application_window && (
+                  <div>
+                    <dt className="font-medium text-slate-600">Application window</dt>
+                    <dd>{scholarship.typical_application_window}</dd>
+                  </div>
+                )}
+                {scholarship.application_fee && (
+                  <div>
+                    <dt className="font-medium text-slate-600">Application fee</dt>
+                    <dd>{scholarship.application_fee}</dd>
+                  </div>
+                )}
+
               </dl>
               <button
                 type="button"

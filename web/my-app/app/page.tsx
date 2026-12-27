@@ -35,12 +35,6 @@ const tools = [
     href: "/universities",
   },
   {
-    icon: BookOpenCheck,
-    title: "Application Tracker",
-    description: "Manage all your applications",
-    href: "/applications",
-  },
-  {
     icon: FileText,
     title: "Essay Workspace",
     description: "Draft and organize essays",
@@ -70,9 +64,6 @@ export default function Home() {
           <nav className="hidden items-center gap-8 md:flex">
             <Link href="/universities" className="text-sm font-medium text-[#1a1a1a]/70 transition hover:text-[#1a1a1a]">
               Universities
-            </Link>
-            <Link href="/applications" className="text-sm font-medium text-[#1a1a1a]/70 transition hover:text-[#1a1a1a]">
-              Applications
             </Link>
             <Link href="/essays" className="text-sm font-medium text-[#1a1a1a]/70 transition hover:text-[#1a1a1a]">
               Essays

@@ -526,10 +526,7 @@ export function EssayWorkspace({
               />
             </label>
             <div className="mt-2 flex items-center justify-between text-xs text-slate-400">
-              <span>
-                Revision {selectedDraft.revision_number} ·{" "}
-                {isLoadingVersions ? "Loading history…" : `${versions.length} saved versions`}
-              </span>
+            
               <span>
                 {wordCount} {wordCount === 1 ? "word" : "words"}
               </span>

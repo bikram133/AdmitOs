@@ -185,6 +185,19 @@ type ScholarshipRow = {
   required_documents: string[] | null;
   application_url: string | null;
   eligibility_verified: boolean;
+  region: string | null;
+  degree_level: string | null;
+  typical_duration: string | null;
+  typical_application_window: string | null;
+  language: string | null;
+  typical_competitive_gpa: string | null;
+  sat_entrance_test: string | null;
+  requirements: string | null;
+  who_should_apply: string | null;
+  typical_amount: string | null;
+  application_fee: string | null;
+  where_to_apply: string | null;
+  data_note: string | null;
   created_at: string;
 };
 
@@ -468,6 +481,19 @@ export type Database = {
           required_documents?: string[] | null;
           application_url?: string | null;
           eligibility_verified?: boolean;
+          region?: string | null;
+          degree_level?: string | null;
+          typical_duration?: string | null;
+          typical_application_window?: string | null;
+          language?: string | null;
+          typical_competitive_gpa?: string | null;
+          sat_entrance_test?: string | null;
+          requirements?: string | null;
+          who_should_apply?: string | null;
+          typical_amount?: string | null;
+          application_fee?: string | null;
+          where_to_apply?: string | null;
+          data_note?: string | null;
         }
       >;
       university_comparisons: Table<

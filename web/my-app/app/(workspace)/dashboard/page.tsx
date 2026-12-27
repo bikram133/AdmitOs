@@ -37,7 +37,7 @@ export default async function DashboardPage() {
       label: "Applications",
       value: dashboard.applicationCount,
       icon: BookOpenCheck,
-      href: "/applications",
+      href: "/application-lab",
     },
     {
       label: "Saved universities",
@@ -67,7 +67,7 @@ export default async function DashboardPage() {
         description="Here’s an overview of your college application journey."
         action={
           <Link
-            href="/applications"
+            href="/application-lab"
             className="inline-flex items-center gap-2 rounded-lg bg-[#122023] px-3.5 py-2.5 text-sm font-medium text-[#e9e9e9] hover:bg-[#1e1e1f]"
           >
             <Plus size={16} /> New application
@@ -301,7 +301,7 @@ export default async function DashboardPage() {
                 { label: "Browse scholarships", href: "/scholarships", icon: Award },
                 { label: "Plan university costs", href: "/financial-planner", icon: Calculator },
                 { label: "Upload documents", href: "/documents", icon: FileText },
-                { label: "Review projects", href: "/projects", icon: BookOpenCheck },
+
               ].map(({ label, href, icon: Icon }) => (
                 <Link
                   key={href}

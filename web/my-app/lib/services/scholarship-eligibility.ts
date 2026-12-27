@@ -124,6 +124,27 @@ export function evaluateScholarshipEligibility(
     scholarship.minimum_gpa === null ||
     scholarship.minimum_academic_level === null;
 
+  if (scholarship.degree_level) {
+    structuredCriteriaCount += 1;
+    const preferredDegree = studentProfile?.preferred_degree;
+    if (!preferredDegree?.trim()) {
+      missing.push("Add your preferred degree level to your academic profile.");
+    } else if (normalize(preferredDegree) !== normalize(scholarship.degree_level)) {
+      mismatches.push(`Degree level mismatch: scholarship is for ${scholarship.degree_level}.`);
+    }
+  }
+
+  const gpaMatch = scholarship.typical_competitive_gpa?.match(/(\d+(?:\.\d+)?)/);
+  if (gpaMatch) {
+    structuredCriteriaCount += 1;
+    const required = parseFloat(gpaMatch[1]);
+    if (studentProfile?.gpa === null || studentProfile?.gpa === undefined) {
+      missing.push("Add your GPA to your academic profile.");
+    } else if (studentProfile.gpa < required) {
+      mismatches.push(`Your GPA is below the typical competitive GPA of ${scholarship.typical_competitive_gpa}.`);
+    }
+  }
+
   if (mismatches.length && scholarship.eligibility_verified) {
     return { status: "Not eligible", reasons: mismatches };
   }

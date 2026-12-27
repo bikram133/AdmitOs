@@ -20,11 +20,12 @@ import { createClient } from "@/lib/supabase/client";
 const navigation = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Profile", href: "/onboarding", icon: UserRound },
-  { label: "Applications", href: "/applications", icon: BookOpenCheck },
+
   { label: "Universities", href: "/universities", icon: GraduationCap },
   { label: "Chance Me", href: "/chance-me", icon: Target },
   { label: "Scholarships", href: "/scholarships", icon: Sparkles },
-  { label: "Projects", href: "/projects", icon: FolderKanban },
+  { label: "Application Lab", href: "/application-lab", icon: Sparkles },
+
   { label: "Documents", href: "/documents", icon: FileText },
   { label: "Essays", href: "/essays", icon: PenLine },
 ];
